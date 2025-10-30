@@ -39,6 +39,41 @@
   <input type="text" id="userInput" placeholder="Type something">
   <button id="displayButton">Display Text</button>
 
-  <script src="script.js"></script>
+  <script>
+ 
+    document.getElementById("title").textContent = "My DOM Lab Practice";
+
+    let paragraphs = document.querySelectorAll("p");
+    paragraphs.forEach(p => {
+      p.style.color = "blue";
+    });
+
+   
+    document.getElementById("mainButton").addEventListener("click", function() {
+      let newP = document.createElement("p");
+      newP.textContent = "New paragraph added by clicking the button!";
+      document.body.appendChild(newP);
+    });
+
+  
+    document.getElementById("displayButton").addEventListener("click", function() {
+      let inputText = document.getElementById("userInput").value;
+      document.getElementById("output").textContent = "You typed: " + inputText;
+    });
+
+    document.getElementById("sampleImage").addEventListener("click", function() {
+      this.src = "https://placehold.co/150x150";
+    });
+
+    let listItems = document.querySelectorAll("#list li");
+    listItems.forEach((li, index) => {
+      li.textContent = "Item " + (index + 1) + " updated";
+    });
+
+    
+    let firstInContainer = document.querySelector("#container p");
+    firstInContainer.style.backgroundColor = "lightgreen";
+  </script>
 </body>
 </html>
+
